@@ -22,4 +22,11 @@
 /** The word for my boss, one word (8 characters). */
 const line: string = "ReplyAll";
 
+// Round-2 revision (27 Nov 2026): the brief demands one word of at most
+// 30 characters, so check that before printing instead of trusting the
+// literal — a guard the first version lacked.
+if (line.length > 30 || !/^\S+$/.test(line)) {
+  throw new Error("the entry must be one word of at most 30 characters");
+}
+
 console.log(line);
